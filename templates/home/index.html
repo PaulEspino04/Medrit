@@ -1,0 +1,181 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medrit</title>
+    <link rel="stylesheet" href="{% static 'home/style.css' %}?v=7">
+    <script src="https://kit.fontawesome.com/98f024728b.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav> 
+        <div class="nav-left">
+            <img src="{% static 'home/images/logo.png' %}" class="logo">
+            <ul>
+                <li><img src="{% static 'home/images/notification.png' %}"></li>
+                <li><img src="{% static 'home/images/inbox.png' %}"></li>
+                <li><img src="{% static 'home/images/video.png' %}"></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <div class="search-box">
+                <img src="{% static 'home/images/search.png' %}">
+                <input type="text" placeholder="Search">
+            </div>
+            <div class="nav-user-icon online">
+                <img src="{% static 'home/images/profile-pic.png' %}">
+            </div>
+            <a href="{% url 'logout' %}" 
+             style="margin-left:15px; font-weight:bold; color:#444; text-decoration:none;">
+            Cerrar sesión
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="left-sidebar">
+            <div class="imp-links">
+                <a href="#"><img src="{% static 'home/images/news.png' %}">Latest News</a>
+                <a href="#"><img src="{% static 'home/images/friends_1.png' %}">Friends</a>
+                <a href="#"><img src="{% static 'home/images/group.png' %}">Groups</a>
+                <a href="#"><img src="{% static 'home/images/marketplace.png' %}">Marketplace</a>
+                <a href="#"><img src="{% static 'home/images/watch.png' %}">Watch</a>
+                <a href="#">See More</a>
+            </div>
+            <div class="shortcut-links">
+                <p>Your Shortcuts</p>
+                <a href="#"><img src="{% static 'home/images/shortcut-1.png' %}"> Forense cience</a>
+                <a href="#"><img src="{% static 'home/images/shortcut-2.png' %}"> Head Cirigues</a>
+                <a href="#"><img src="{% static 'home/images/shortcut-3.png' %}"> Medicine</a>
+                <a href="#"><img src="{% static 'home/images/shortcut-4.png' %}"> Neurology</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="story-gallery">
+                <div class="story story1">
+                    <img src="{% static 'home/images/upload.png' %}">
+                    <p>Post Story</p>
+                </div>
+              
+                <div class="story story2">
+                    <img src="{% static 'home/images/member-1.jpg' %}">
+                    <p>Veronica</p>
+                </div>
+                
+                <div class="story story3">
+                    <img src="{% static 'home/images/member-2.jpeg' %}">
+                    <p>Lisie</p>
+                </div>
+                
+                <div class="story story4">
+                    <img src="{% static 'home/images/member-3.jpg' %}">
+                    <p>Jorge</p>
+                </div>
+                
+                <div class="story story5">
+                    <img src="{% static 'home/images/member-4.webp' %}">
+                    <p>Alexander</p>
+                </div>
+            </div>
+
+            <div class="write-post-container">
+                <div class="user-profile">
+                    <img src="{% static 'home/images/profile-pic.png' %}">
+                        <div>
+                        <p>{{ nombre }}</p>
+                        <small>Public <i class="fa-solid fa-caret-down"></i></small>
+                        </div>
+                </div>
+                <div class="post-input-container">
+                    <textarea rows="3" placeholder="What's on your mind, {{ nombre }}?"></textarea>
+                </div>
+                <div class="add-post-links">
+                    <a href="{% url 'stream' %}"><img src="{% static 'home/images/live-video.png' %}"> Live Video</a>
+                    <a href="#"><img src="{% static 'home/images/photo.png' %}"> Photo/Video</a>
+                    <a href="#"><img src="{% static 'home/images/feeling.png' %}"> Feeling/Activity</a>
+                </div>
+            </div>
+
+            <div class="post-container">
+                <div class="user-profile">
+                    <img src="{% static 'home/images/profile-pic.png' %}">
+                        <div>
+                        <p>{{ nombre }}</p>
+                        <span>{% now "F j Y, g:ia" %}</span>
+                        </div>
+                </div>
+                <p class="post-text">Hi i'm new at Medrit i just wanna say hello to all 👋😁</p>
+                <img src="{% static 'home/images/feed-image-1.jpg' %}" class="post-img">
+            </div>
+
+        </div>
+
+        <div class="right-sidebar">
+
+            <!-- EVENTS -->
+            <div class="sidebar-title">
+                <h4>Events</h4>
+                <a href="#">See All</a>
+            </div>
+
+            <div class="event">
+                <div class="left-event">
+                    <h3>18</h3>
+                    <span>November</span>
+                </div>
+                <div class="rigth-event">
+                    <h4>Social Media</h4>
+                    <p><i class="fa-solid fa-location-dot"></i>Jhons Hopkins Hospital</p>
+                    <a  href="#">More info</a>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="left-event">
+                    <h3>02</h3>
+                    <span>December</span>
+                </div>
+                <div class="rigth-event">
+                    <h4>Mobile Marketing</h4>
+                    <p><i class="fa-solid fa-location-dot"></i>Mayo clinic</p>
+                    <a  href="#">More info</a>
+                </div>
+            </div>
+
+            <!-- ADS -->
+            <div class="sidebar-title">
+                <h4>Advertisement</h4>
+                <a href="#">Close</a>
+            </div>
+
+            <img src="{% static 'home/images/advertisement.webp' %}" class="sidebar-ads">
+
+            <!-- CONVERSATION -->
+            <div class="sidebar-title">
+                <h4>Conversation</h4>
+                <a href="#">Hide Chat</a>
+            </div>
+
+{% if online_users %}
+    {% for usuario in online_users %}
+        <a href="/chat/{{ usuario.cedula }}/" style="text-decoration:none; color:inherit;">
+            <div class="online-list" style="cursor:pointer;">
+                <div class="online">
+                    <img src="{% static 'home/images/profile-pic.png' %}">
+                </div>
+                <p>{{ usuario.nombre_completo }}</p>
+            </div>
+        </a>
+    {% endfor %}
+{% else %}
+    <p style="padding: 10px; color: #666; text-align: center;">No hay otros usuarios en línea</p>
+{% endif %}
+
+        </div>
+    </div>
+</body>
+</html>

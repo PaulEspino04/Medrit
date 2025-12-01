@@ -1,0 +1,74 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medrit - Stream en vivo</title>
+    <link rel="stylesheet" href="{% static 'stream/style.css' %}?v=2">
+</head>
+
+<body>
+    
+    <div class="container">
+    <!-- Sección del stream -->
+    <div class="stream-section">
+        <div class="stream-player">
+            <!-- Video del stream -->
+            <div id="player-container"></div>
+            <div class="stream-controls">
+                <button id="startStream" class="btn btn-stream">Iniciar Stream</button>
+                <button id="stopStream" class="btn btn-stream btn-stop" disabled>Detener Stream</button>
+                <div class="stream-status" id="streamStatus">
+                    Estado: No transmitiendo
+                </div>
+            </div>
+        </div>
+        
+        <div class="stream-info">
+            <img src="{% static 'stream/img/default_picture.jpg' %}" alt="Avatar del streamer" class="streamer-avatar">
+            <div class="stream-details">
+                <h2 id="streamTitle">{% if is_live %}¡En vivo ahora!{% else %}Stream offline{% endif %}</h2>
+                <p id="streamerInfo">{{ streamer_name }} • Cirugía Ambulatoria • <span id="viewerCount">0</span> espectadores</p>
+                <div class="stream-actions">
+                    <button class="btn btn-follow">Seguir</button>
+                    <button class="btn btn-subscribe">Suscribirse</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sección del chat -->
+    <div class="chat-section">
+        <div class="chat-header">
+            Chat en vivo
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <!-- Los mensajes se generarán con JavaScript -->
+        </div>
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="Escribe un mensaje...">
+            <button id="sendMessage">Enviar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Variables de configuración -->
+    <script>
+        const API_VIDEO_CONFIG = {
+            apiKey: "4ZUEDLzmHnmAQiTBKEuY3E759lmenWCAxkl05DQv8mB",
+            baseUrl: "https://sandbox.api.video"
+        };
+    
+        const STREAM_CONFIG = {
+            streamerName: "{{ streamer_name }}",
+            isLive: {{ is_live|yesno:"true,false" }},
+            liveStreamId: "{{ live_stream_id|default:'' }}"
+        };
+    </script>
+
+    <script src="{% static 'stream/script.js' %}?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Fondo */
+body {
+    background: linear-gradient(135deg, #ff9500, #ffb347);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Contenedor */
+.container {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* Tarjeta */
+.register-card {
+    background: #fff;
+    padding: 40px 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Logo */
+.logo {
+    color: #ff9500;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Subtítulo */
+h2 {
+    margin-bottom: 25px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Inputs */
+form input {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid #e6e6e6;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+form input::placeholder {
+    color: #aaa;
+    font-weight: 400;
+}
+
+form input:focus {
+    border-color: #ff9500;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.2);
+}
+
+/* Botón */
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #ff9500;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #e68500;
+    transform: translateY(-2px);
+}
+
+/* Link de login */
+.login-link {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.login-link a {
+    color: #ff9500;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Animación */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsivo */
+@media (max-width: 500px) {
+    .register-card {
+        padding: 30px 20px;
+    }
+    .logo {
+        font-size: 26px;
+    }
+    h2 {
+        font-size: 18px;
+    }
+    form input, button {
+        font-size: 13px;
+        padding: 12px;
+    }
+}

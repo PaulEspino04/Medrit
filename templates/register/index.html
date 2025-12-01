@@ -1,0 +1,52 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro - Medrit</title>
+    <link rel="stylesheet" href="{% static 'register/style.css' %}?v=3">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="container">
+        <div class="register-card">
+            <h1 class="logo">Medrit</h1>
+            <h2>Registro</h2>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="alert {% if message.tags %}{{ message.tags }}{% else %}error{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'register' %}">
+                {% csrf_token %}
+                
+                <input type="text" name="nombre" placeholder="Nombre completo" 
+                       value="{{ request.POST.nombre }}" required>
+                
+                <input type="text" name="cedula" placeholder="Cédula (7-8 dígitos)" 
+                       value="{{ request.POST.cedula }}"
+                       oninput="this.value = this.value.replace(/[^0-9]/g, ''); if(this.value.length > 8) this.value = this.value.slice(0,8);" 
+                       required>
+                
+                <input type="email" name="email" placeholder="Correo electrónico" 
+                       value="{{ request.POST.email }}" required>
+                
+                <input type="password" name="password" placeholder="Contraseña" required>
+                
+                <button type="submit">Registrarse</button>
+            </form>
+
+            <p class="login-link">
+                ¿Ya tienes cuenta? <a href="{% url 'login_view' %}">Inicia sesión</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
